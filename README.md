@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Shortsmith
 
 A local-first video studio: upload a long video, find compelling moments, and export captioned 9:16 shorts. Built with **React + TypeScript, FastAPI, Redis/RQ, faster-whisper, OpenCV, librosa, and FFmpeg**.
@@ -243,3 +244,7 @@ The editor supports 9:16, 16:9, 1:1 and 4:5 aspect ratios; face/active/stacked f
 **Open thumbnail generator** extracts four frames from the selected interval locally in the browser. Customize optional text, font, size, color, placement and gradient/banner/clean styles; regenerate frames or request an AI title as cover text. Select a frame and download a 1280 × 720 JPEG. **Use this thumbnail** stages it in the editor; **Render this clip** saves that custom cover with the clip and queues rendering. Canceling the editor discards a staged thumbnail. Custom covers survive subsequent renders. Older jobs still need retained word timestamps for editing.
 
 Validation for this update includes backend API and real FFmpeg export tests, frontend interaction tests, and an isolated browser editor test. The browser test uses mocked service responses and real source-video decoding; it does not invoke a paid LLM. Successful live LLM generation still depends on a configured provider with available credits.
+=======
+# shortsmith-ytshort
+A youtube short creation tool
+>>>>>>> aa2221367a1a1c4e32f8064cce19378779b827a5
