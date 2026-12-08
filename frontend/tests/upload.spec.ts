@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test';
+import path from 'node:path';
+
+test('upload, export, edit one clip, and switch themes', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Studio is ready')).toBeVisible();
+  await page.getByRole('button', { name: 'Dark theme', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.screenshot({ path: 'test-results/dark-theme.png', fullPage: true });
+  await page.getByRole('button', { name: 'Light theme', exact: true }).click();
+  await page.getByLabel('Choose a video').setInputFiles(path.resolve('tests/fixtures/fixture.mp4'));
+  await page.getByLabel('Number of clips').selectOption('1');
+  await page.getByRole('button', { name: '30s', exact: true }).click();
+  await page.getByRole('button', { name: 'Center crop', exact: true }).click();
+  await page.getByRole('button', { name: 'Generate shorts' }).click();
+  await expect(page.getByRole('link', { name: 'MP4', exact: true })).toBeVisible({ timeout: 900_000 });
+  const downloading = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'MP4', exact: true }).click();
+  const download = await downloading;
+  expect(await download.failure()).toBeNull();
+  await page.getByRole('button', { name: 'Edit clip', exact: true }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByLabel('Title', { exact: true }).fill('Edited browser smoke test');
+  await expect(page.getByRole('button', { name: 'Render this clip' })).toBeEnabled();
+  await page.screenshot({ path: 'test-results/editor.png' });
+  await page.getByRole('button', { name: 'Render this clip' }).click();
+  await expect(page.getByRole('heading', { name: 'Edited browser smoke test' })).toBeVisible({ timeout: 900_000 });
+  await expect.poll(() => page.locator('.clip-player video').evaluate(video => (video as HTMLVideoElement).readyState)).toBeGreaterThanOrEqual(2);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: 'test-results/studio.png', fullPage: true });
+});

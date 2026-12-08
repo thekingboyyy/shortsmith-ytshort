@@ -1,0 +1,80 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  api:
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 128
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, python, -m, app.health]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+    build: ./backend
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      DATA_DIR: /data
+    ports:
+      - 127.0.0.1:8000:8000
+    volumes:
+      - media-data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+  worker:
+    mem_limit: 6g
+    cpus: 4
+    pids_limit: 256
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, python, -m, app.health, worker]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+    build: ./backend
+    command: rq worker --url redis://redis:6379/0 --serializer json --with-scheduler video
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      DATA_DIR: /data
+      HF_HOME: /models
+    volumes:
+      - media-data:/data
+      - whisper-models:/models
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+  web:
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    environment:
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-2048}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/]
+      interval: 30s
+      timeout: 5s
+    build: ./frontend
+    ports:
+      - 127.0.0.1:3000:8080
+    depends_on:
+      - api
+    restart: unless-stopped
+volumes:
+  redis-data:
+  media-data:
+  whisper-models:

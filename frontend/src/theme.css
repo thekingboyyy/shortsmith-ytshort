@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+  --surface: #fff;
+  --surface-soft: #f4f6ef;
+  --field-bg: #fff;
+  --text: #273222;
+  --secondary: #65735b;
+  --accent-bg: #edf4e1;
+  --accent-text: #45612d;
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --surface: #1a2633;
+  --surface-soft: #202f3d;
+  --field-bg: #172330;
+  --text: #e5edf5;
+  --secondary: #b0c0ce;
+  --muted: #a0b1bf;
+  --line: #344858;
+  --accent-bg: #304533;
+  --accent-text: #d3ed9d;
+}
+.theme-picker { display: inline-flex; padding: 3px; gap: 2px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px; }
+.theme-picker button { border: 0; background: transparent; color: var(--secondary); padding: 7px 9px; border-radius: 7px; display: flex; align-items: center; gap: 5px; font-size: 11px; }
+.theme-picker button:hover { color: var(--text); background: var(--surface); }
+.theme-picker button[aria-pressed=true] { background: var(--surface); color: var(--accent-text); box-shadow: 0 1px 4px #0002; }
+.theme-picker button:focus-visible { outline-offset: 1px; }
+[data-theme=dark] :is(select, .framing-options button, .segmented button, .editor-fields input, .editor-fields textarea) { background: var(--field-bg); color: var(--secondary); border-color: var(--line); }
+[data-theme=dark] :is(.framing-options button.selected, .segmented button.selected, .nav-item.active, .download-button) { background: var(--accent-bg); color: var(--accent-text); border-color: #60794c; }
+[data-theme=dark] :is(.framing-options button:hover, .job-row:hover, .nav-item:hover) { background: #2a3c49; color: var(--text); }
+[data-theme=dark] :is(.divider, .upload-progress, .progress-track) { background: var(--line); }
+[data-theme=dark] :is(.panel-heading, .step-number, .workspace, .sidebar-note, .clip-actions, footer, .dropzone, .empty-library) { border-color: var(--line); }
+[data-theme=dark] :is(.nav-item, .nav-label, .sidebar-bottom, .field-label>span, .panel-heading>span, .or-label, .upload-footer, .file-types, .clip-meta, .job-controls>span, .topbar, .section-kicker, .workflow-item h3>span) { color: var(--secondary); }
+[data-theme=dark] :is(.workspace-avatar, .nav-count, .format-badge, .output-icon, .workflow-icon, .job-icon, .processing-icon, .guide-badge, .guide-card pre) { background: var(--surface-soft); border-color: var(--line); color: var(--accent-text); }
+[data-theme=dark] :is(.text-button, .eyebrow, .brand-dot, h1>span, .success-note) { color: #bdd79b; }
+[data-theme=dark] .notice { background: #323321; color: #e3dca9; border-color: #555538; }
+[data-theme=dark] .notice code { background: #42452e; color: #f0e9bc; }
+[data-theme=dark] .error-message { background: #3b2529; color: #ffc1b5; border-color: #75424b; }
+[data-theme=dark] .job-status { background: #2a3b48; color: #d1dce5; }
+[data-theme=dark] .job-status.completed { background: #2e4530; color: #c0df9f; }
+[data-theme=dark] .job-status.failed { background: #4a2d30; color: #ffb6a8; }
+[data-theme=dark] :is(.job-status.processing, .job-status.pausing, .job-status.paused, .job-status.retrying, .job-status.canceling) { background: #45402a; color: #f0d38c; }
+[data-theme=dark] .generate-bar { background: transparent; }
+[data-theme=dark] .topbar-right .profile { background: #304533; border-color: var(--surface); outline-color: var(--line); color: #d3ed9d; }
+.service-checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+.service-check { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--surface-soft); font-size: 12px; }
+.service-check strong { display: block; margin-bottom: 7px; }
+.service-check span { color: var(--accent-text); }
+.service-check[data-ready=false] span { color: #b25240; }
+[data-theme=dark] .service-check[data-ready=false] span { color: #ffb6a8; }
+.notice .text-button { flex-shrink: 0; margin-left: auto; text-decoration: underline; color: inherit; }
+.login-shell > .theme-picker { position: absolute; top: 24px; right: 24px; }
+@media(max-width: 1100px) { .theme-picker button span { display: none; } .theme-picker button { padding: 8px; } .topbar-right { gap: 12px; } }
+@media(max-width: 600px) { .service-checks { grid-template-columns: repeat(2, 1fr); } .topbar>div:first-child { display: none; } .topbar { justify-content: flex-end; } }

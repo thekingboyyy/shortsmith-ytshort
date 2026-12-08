@@ -1,0 +1,67 @@
+name: Shortsmith checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci && npm run lint && npm test && npm run build
+        working-directory: frontend
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t shortsmith-tests ./backend
+      - run: docker run --rm -e DATA_DIR=/tmp/shortsmith-tests shortsmith-tests python -m pytest tests -q -p no:cacheprovider
+      - name: Record offline selection quality
+        run: docker run --rm -e DATA_DIR=/tmp/shortsmith-eval shortsmith-tests python -c "import json; from pathlib import Path; from app.selection_eval import evaluate; print(json.dumps(evaluate(Path('evaluation/moments.json')), indent=2))" > selection-evaluation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selection-evaluation
+          path: selection-evaluation.json
+  compose-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Upload and export through the full stack
+        run: |
+          docker compose -p shortsmith-ci -f compose.yaml -f compose.e2e.yaml -f compose.browser.yaml up --build -d
+          docker compose -p shortsmith-ci -f compose.yaml -f compose.e2e.yaml -f compose.browser.yaml wait e2e
+          mkdir -p frontend/tests/fixtures
+          docker compose -p shortsmith-ci -f compose.yaml -f compose.e2e.yaml -f compose.browser.yaml cp e2e:/test/fixture.mp4 frontend/tests/fixtures/fixture.mp4
+      - name: Browser upload, download, and edit
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chrome
+          npm run test:e2e
+      - name: Collect service logs
+        if: always()
+        run: docker compose -p shortsmith-ci -f compose.yaml -f compose.e2e.yaml logs --no-color > compose-ci.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compose-logs
+          path: |
+            compose-ci.log
+            frontend/test-results/
+            frontend/playwright-report/
+      - name: Remove disposable test resources
+        if: always()
+        run: docker compose -p shortsmith-ci -f compose.yaml -f compose.e2e.yaml down -v

@@ -1,0 +1,4 @@
+# Only for the isolated browser test project.
+services:
+  web:
+    ports: !override ["127.0.0.1:3150:8080"]

@@ -1,0 +1,309 @@
+{
+  "version": "shortsmith-synthetic-v1",
+  "provenance": "Original synthetic English transcript snippets and editorial labels authored for this repository. Energy is manually assigned, not measured from footage. This is a regression fixture, not independent human validation.",
+  "options": {
+    "clip_count": 2,
+    "duration": 30,
+    "min_duration": 30,
+    "max_duration": 30,
+    "selection": "local"
+  },
+  "sources": [
+    {
+      "id": "small-experiments",
+      "duration": 120,
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "text": "Welcome back, everyone. Before we begin I want to thank the team for getting the room ready. Can somebody confirm that the slides are visible? We will wait a moment for the people joining the call. The agenda is on the screen and we will return to it later."
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "text": "Why does a small experiment beat a perfect plan? A plan can hide the assumption that matters most. Write that assumption down, then build the smallest test that could prove it wrong. One team tested a paper signup form before building an app. Nobody signed up, so they saved three months of work."
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "text": "The secret mistake is why we never actually learn the important surprising thing, because imagine how this works. These are the words on our placeholder slide. We have not written the example yet. I am reading the headings to check the microphone level. Please ignore this section when editing the final talk."
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "text": "A useful test needs a stopping rule. Decide what result would change your mind before collecting the evidence. Our team agreed to stop after ten interviews if no customer described the same problem. We stopped at ten, changed the question, and found a problem people already paid to solve."
+        }
+      ],
+      "labels": [
+        {
+          "start": 0,
+          "end": 30,
+          "good": false,
+          "rationale": "Housekeeping without a standalone payoff."
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "good": true,
+          "rationale": "Clear question, practical method, concrete payoff."
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "good": false,
+          "rationale": "Adversarial hook-word and energy trap; no substantive story."
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "good": true,
+          "rationale": "Self-contained lesson with a specific example."
+        }
+      ],
+      "energy_regions": [
+        {
+          "start": 0,
+          "end": 30,
+          "value": 0.3
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "value": 0.5
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "value": 0.9
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "value": 0.4
+        }
+      ]
+    },
+    {
+      "id": "interview-story",
+      "duration": 120,
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "text": "My first prototype failed in a crowded cafe. I had designed every button for my own hands, then watched a customer miss the main control three times. I moved it, doubled its size, and tested again that afternoon. The lesson was simple: watching one person struggle taught me more than another week of polishing."
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "text": "That was the second one, or perhaps the third, and it happened after what she said earlier. You need the diagram from the previous slide to understand which line I mean. This is exactly what I was referring to before the break. We can come back to the rest of it once the other person is here."
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "text": "I keep a notebook of decisions I reversed. Each page starts with what I expected, followed by what happened. After a year I saw the same pattern: I trusted confident guesses more than quiet evidence. Now I write down the evidence first. That small habit has made changing my mind much easier."
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "text": "Before the next question, here is an important reminder about our surprising new membership offer. Learn how to enter the secret giveaway because you never want to miss a mistake like this. The code is on the slide. Terms and conditions will be provided later by the marketing department."
+        }
+      ],
+      "labels": [
+        {
+          "start": 0,
+          "end": 30,
+          "good": true,
+          "rationale": "Narrative opening, failure, response, lesson."
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "good": false,
+          "rationale": "Depends on missing context and has no resolution."
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "good": true,
+          "rationale": "Quiet but complete insight; tests energy bias."
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "good": false,
+          "rationale": "Promotional filler with hook words rather than an editorial moment."
+        }
+      ],
+      "energy_regions": [
+        {
+          "start": 0,
+          "end": 30,
+          "value": 0.6
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "value": 0.6
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "value": 0.3
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "value": 0.8
+        }
+      ]
+    },
+    {
+      "id": "practical-tutorial",
+      "duration": 120,
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "text": "We are opening the settings menu now. There is a row at the top and another row underneath. I will scroll for a while until the control appears. The window is taking a moment to load. Let us wait for the spinner to disappear. We may need to restart the application after this part."
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "text": "Here is how to rescue a recording with uneven volume. Lower the loudest section first, then raise the quiet speech until it is easy to hear. Compare both sections at the same listening level. Leave a little headroom for sudden peaks. If you chase loudness before fixing the difference, the quiet words stay buried."
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "text": "Never delete the original recording while editing. Keep a source folder, work from a copy, and give each export a different name. I once overwrote an interview while testing a filter and had to ask the guest to record again. A separate source folder would have prevented the entire problem."
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "text": "Actually, why is this important? Because this is a surprising secret about a mistake you should never make. I will explain the answer in the next video, once the course launches. For now, imagine what you could learn if you knew the full method. There is no example in this section."
+        }
+      ],
+      "labels": [
+        {
+          "start": 0,
+          "end": 30,
+          "good": false,
+          "rationale": "Slow navigation without a usable takeaway."
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "good": true,
+          "rationale": "Specific problem, actionable steps, clear caution."
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "good": true,
+          "rationale": "Useful warning supported by a memorable consequence."
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "good": false,
+          "rationale": "Clickbait opening deliberately withholds its payoff."
+        }
+      ],
+      "energy_regions": [
+        {
+          "start": 0,
+          "end": 30,
+          "value": 0.4
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "value": 0.5
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "value": 0.45
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "value": 0.7
+        }
+      ]
+    },
+    {
+      "id": "panel-discussion",
+      "duration": 120,
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "text": "Yes, yes, I agree. No, I meant the other one. Let me finish that sentence. We already talked about it. Can you hear me now? Your microphone is off. I was going to say the same thing, but the connection dropped. We should probably move on to the next question while they reconnect."
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "text": "The most useful meeting question I ask is: what decision are we making today? If nobody can answer, we use the time to gather information instead of pretending to agree. Last week that question turned a forty-minute status update into a five-minute decision. Everyone left knowing the next step and who owned it."
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "text": "I have three points about that, but first I need to explain the background. It begins with the item we discussed in the private session. The first point needs a graph that is not available here. We are running out of time, so I will send the points in an email after the panel."
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "text": "How do you disagree without making the room defensive? State the observation, explain its effect, then ask what you might be missing. I said our release failed twice, customers lost work, and I wanted another test. My colleague found the bug with me. Describing the effect gave us a shared problem to solve."
+        }
+      ],
+      "labels": [
+        {
+          "start": 0,
+          "end": 30,
+          "good": false,
+          "rationale": "Loud interruption and technical chatter."
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "good": true,
+          "rationale": "Self-contained question and measurable outcome."
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "good": false,
+          "rationale": "Missing background and abandoned structure."
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "good": true,
+          "rationale": "Actionable interpersonal technique with a complete example."
+        }
+      ],
+      "energy_regions": [
+        {
+          "start": 0,
+          "end": 30,
+          "value": 0.9
+        },
+        {
+          "start": 30,
+          "end": 60,
+          "value": 0.4
+        },
+        {
+          "start": 60,
+          "end": 90,
+          "value": 0.65
+        },
+        {
+          "start": 90,
+          "end": 120,
+          "value": 0.5
+        }
+      ]
+    }
+  ]
+}

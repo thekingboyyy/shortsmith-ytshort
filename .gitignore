@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+data/
+.tools/
+*.pyc
+test-results/
+*.tsbuildinfo
+media-data/
+redis-data/
+whisper-models/
+compose-ci.log
+playwright-report/
+frontend/tests/fixtures/*.mp4

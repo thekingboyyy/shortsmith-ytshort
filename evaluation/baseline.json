@@ -1,0 +1,171 @@
+{
+  "dataset_version": "shortsmith-synthetic-v1",
+  "dataset_sha256": "d312f90341559d757bacf1624d0adc11d8c91065d3bfede6d9b052b00c849bb5",
+  "selector_sha256": "64ffefbb5a917ee3db77b3d9c8914f09fa96768325b7b8c3f7e8126318cf985a",
+  "provenance": "Original synthetic English transcript snippets and editorial labels authored for this repository. Energy is manually assigned, not measured from footage. This is a regression fixture, not independent human validation.",
+  "iou_threshold": 0.5,
+  "options": {
+    "clip_count": 2,
+    "duration": 30,
+    "min_duration": 30,
+    "max_duration": 30,
+    "captions": true,
+    "reframe": "face",
+    "selection": "local",
+    "remove_pauses": false,
+    "caption_style": "highlight",
+    "whisper_model": "",
+    "compute_type": "",
+    "generate_metadata": false
+  },
+  "llm": {
+    "status": "skipped",
+    "reason": "Pass --llm to opt in"
+  },
+  "results": {
+    "local": {
+      "macro_metrics": {
+        "precision_at_k": 0.375,
+        "good_recall": 0.375,
+        "ndcg_at_k": 0.2901396054259062,
+        "matched_mean_iou": 0.75
+      },
+      "llm_sources": 0,
+      "fallback_sources": 0,
+      "sources": [
+        {
+          "source_id": "small-experiments",
+          "method": "local",
+          "warning": null,
+          "metrics": {
+            "precision_at_k": 0.5,
+            "good_recall": 0.5,
+            "ndcg_at_k": 0.38685280723454163,
+            "matched_mean_iou": 1.0,
+            "hits_by_rank": [
+              0,
+              1
+            ],
+            "selected_count": 2
+          },
+          "candidate_good_recall": 1.0,
+          "selected": [
+            {
+              "start": 60.0,
+              "end": 90.0,
+              "title": "The secret mistake is why we never actually learn the important surprising",
+              "reason": "Ranked by speech density, hook phrases, and relative audio energy.",
+              "score": 87.0
+            },
+            {
+              "start": 30.0,
+              "end": 60.0,
+              "title": "Why does a small experiment beat a perfect plan? A plan can hide the",
+              "reason": "Ranked by speech density, hook phrases, and relative audio energy.",
+              "score": 67.0
+            }
+          ]
+        },
+        {
+          "source_id": "interview-story",
+          "method": "local",
+          "warning": null,
+          "metrics": {
+            "precision_at_k": 0.0,
+            "good_recall": 0.0,
+            "ndcg_at_k": 0.0,
+            "matched_mean_iou": 0.0,
+            "hits_by_rank": [
+              0,
+              0
+            ],
+            "selected_count": 2
+          },
+          "candidate_good_recall": 1.0,
+          "selected": [
+            {
+              "start": 90.0,
+              "end": 120.0,
+              "title": "Before the next question, here is an important reminder about our surprising",
+              "reason": "Ranked by speech density, hook phrases, and relative audio energy.",
+              "score": 84.0
+            },
+            {
+              "start": 30.0,
+              "end": 60.0,
+              "title": "That was the second one, or perhaps the third, and it happened after what",
+              "reason": "Ranked by speech density, hook phrases, and relative audio energy.",
+              "score": 62.0
+            }
+          ]
+        },
+        {
+          "source_id": "practical-tutorial",
+          "method": "local",
+          "warning": null,
+          "metrics": {
+            "precision_at_k": 0.5,
+            "good_recall": 0.5,
+            "ndcg_at_k": 0.38685280723454163,
+            "matched_mean_iou": 1.0,
+            "hits_by_rank": [
+              0,
+              1
+            ],
+            "selected_count": 2
+          },
+          "candidate_good_recall": 1.0,
+          "selected": [
+            {
+              "start": 90.0,
+              "end": 120.0,
+              "title": "Actually, why is this important? Because this is a surprising secret about a",
+              "reason": "Ranked by speech density, hook phrases, and relative audio energy.",
+              "score": 87.0
+            },
+            {
+              "start": 30.0,
+              "end": 60.0,
+              "title": "Here is how to rescue a recording with uneven volume. Lower the loudest",
+              "reason": "Ranked by speech density, hook phrases, and relative audio energy.",
+              "score": 63.0
+            }
+          ]
+        },
+        {
+          "source_id": "panel-discussion",
+          "method": "local",
+          "warning": null,
+          "metrics": {
+            "precision_at_k": 0.5,
+            "good_recall": 0.5,
+            "ndcg_at_k": 0.38685280723454163,
+            "matched_mean_iou": 1.0,
+            "hits_by_rank": [
+              0,
+              1
+            ],
+            "selected_count": 2
+          },
+          "candidate_good_recall": 1.0,
+          "selected": [
+            {
+              "start": 0.0,
+              "end": 30.0,
+              "title": "Yes, yes, I agree. No, I meant the other one. Let me finish that sentence.",
+              "reason": "Ranked by speech density, hook phrases, and relative audio energy.",
+              "score": 71.0
+            },
+            {
+              "start": 90.0,
+              "end": 120.0,
+              "title": "How do you disagree without making the room defensive? State the",
+              "reason": "Ranked by speech density, hook phrases, and relative audio energy.",
+              "score": 67.0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

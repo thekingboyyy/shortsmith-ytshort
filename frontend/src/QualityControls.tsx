@@ -1,0 +1,16 @@
+export type Quality = { generate_metadata: boolean; min_duration: number; max_duration: number; remove_pauses: boolean; caption_style: string; whisper_model: string; compute_type: string };
+export const defaultQuality: Quality = { generate_metadata: false, min_duration: 30, max_duration: 60, remove_pauses: false, caption_style: 'highlight', whisper_model: '', compute_type: '' };
+
+export function QualityControls({ value, onChange, duration, onDuration, disabled }: { value: Quality; onChange: (value: Quality) => void; duration: number; onDuration: (value: number) => void; disabled: boolean }) {
+  const set = (key: keyof Quality, next: string | number | boolean) => onChange({ ...value, [key]: next });
+  return <details className="quality-controls"><summary>Timing, captions & transcription</summary><div className="editor-fields">
+    <label>Minimum seconds<input type="number" min="5" max={value.max_duration} value={value.min_duration} disabled={disabled} onChange={e => { const n = Math.max(5, Math.min(value.max_duration, Number(e.target.value))); set('min_duration', n); onDuration(Math.max(n, duration)); }}/></label>
+    <label>Maximum seconds<input type="number" min={value.min_duration} max="180" value={value.max_duration} disabled={disabled} onChange={e => { const n = Math.min(180, Math.max(value.min_duration, Number(e.target.value))); set('max_duration', n); onDuration(Math.min(n, duration)); }}/></label>
+    <label>Target seconds<input type="number" min={value.min_duration} max={value.max_duration} value={duration} disabled={disabled} onChange={e => onDuration(Math.max(value.min_duration, Math.min(value.max_duration, Number(e.target.value))))}/></label>
+    <label>Caption preset<select value={value.caption_style} disabled={disabled} onChange={e => set('caption_style', e.target.value)}><option value="highlight">Word highlight</option><option value="classic">Classic</option><option value="bold">Bold highlight</option></select></label>
+    <label>Whisper model<select value={value.whisper_model} disabled={disabled} onChange={e => set('whisper_model', e.target.value)}>{['', 'tiny', 'base', 'small', 'medium', 'large-v3', 'turbo'].map(m => <option key={m} value={m}>{m || 'Server default'}</option>)}</select></label>
+    <label>Compute type<select value={value.compute_type} disabled={disabled} onChange={e => set('compute_type', e.target.value)}>{['', 'int8', 'float32', 'float16', 'int8_float16'].map(m => <option key={m} value={m}>{m || 'Server default'}</option>)}</select></label>
+    <label className="check-field"><input type="checkbox" checked={value.remove_pauses} disabled={disabled} onChange={e => set('remove_pauses', e.target.checked)}/>Remove long pauses and “um/uh”</label>
+    <label className="check-field"><input type="checkbox" checked={value.generate_metadata} disabled={disabled} onChange={e => set('generate_metadata', e.target.checked)}/>Suggest publishing metadata with optional LLM</label><p className="field-help">With a configured key, this sends clip transcript excerpts to your LLM. Without a key, suggestions stay local.</p><p className="field-help">Edges are trimmed to speech. Removing pauses can shorten the export below the selected range. Float16 requires a compatible GPU.</p>
+  </div></details>;
+}

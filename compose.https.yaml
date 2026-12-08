@@ -1,0 +1,15 @@
+# TLS remains loopback-bound. Place a trusted edge proxy in front for external use.
+services:
+  api:
+    ports: !reset []
+    environment:
+      AUTH_ENABLED: "true"
+      SESSION_SECURE: "true"
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://localhost:3443}
+  web:
+    ports: !override ["127.0.0.1:3443:8443"]
+    environment:
+      TLS_ENABLED: "true"
+    volumes:
+      - ${TLS_CERT_FILE:?Set TLS_CERT_FILE}:/etc/shortsmith/tls/fullchain.pem:ro
+      - ${TLS_KEY_FILE:?Set TLS_KEY_FILE}:/etc/shortsmith/tls/privkey.pem:ro

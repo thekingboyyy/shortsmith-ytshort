@@ -1,0 +1,25 @@
+# Always use a separate project name; these volumes are disposable test data.
+services:
+  api:
+    env_file: !override [.env.example]
+    ports: !reset []
+    environment:
+      STORAGE_BACKEND: local
+      LLM_API_KEY: ""
+  worker:
+    env_file: !override [.env.example]
+    environment:
+      STORAGE_BACKEND: local
+      LLM_API_KEY: ""
+      WHISPER_MODEL: tiny.en
+      WHISPER_DEVICE: cpu
+      WHISPER_COMPUTE_TYPE: int8
+  web:
+    ports: !reset []
+  e2e:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.e2e
+    depends_on:
+      - web
+      - worker
